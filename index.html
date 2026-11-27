@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BLANC Content Plan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: black page, white type, thin white rules. Wide-tracked caps like the logo. Sticky pill nav (Videos / Posts), one clean card per selected item. */
+:root {
+  --bg: #000000;
+  --fg: #FFFFFF;
+  --muted: #A6A6A6;
+  --line: #3A3A3A;
+  --display: "Marcellus", "Cairo", Georgia, serif;
+  --body: "Cairo", "Segoe UI", Tahoma, sans-serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; background: var(--bg); }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--body);
+  font-size: 17px;
+  line-height: 1.85;
+}
+a { color: var(--fg); }
+:focus-visible { outline: 2px solid var(--fg); outline-offset: 4px; }
+
+/* Header */
+.top { padding: 64px 24px 40px; }
+.top-inner { max-width: 880px; margin: 0 auto; display: flex; flex-direction: column; gap: 26px; align-items: flex-start; }
+.brand, .by { align-self: flex-end; }
+.brand img { display: block; width: min(300px, 72vw); height: auto; }
+.by { direction: ltr; font-size: 14px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); border-bottom: 1px solid var(--line); padding-bottom: 4px; }
+h1 { margin: 0; font-size: clamp(28px, 6vw, 46px); line-height: 1.35; font-weight: 700; text-wrap: balance; }
+h1 .en { font-family: var(--display); font-weight: 400; letter-spacing: 0.22em; display: inline-block; direction: ltr; }
+
+/* Section switch + nav */
+.bar { position: sticky; top: 0; z-index: 5; background: var(--bg); border-top: 1px solid var(--fg); border-bottom: 1px solid var(--fg); }
+.bar-inner { max-width: 880px; margin: 0 auto; padding: 14px 24px 10px; display: flex; flex-direction: column; gap: 12px; }
+.switch, .chips, .field-top { direction: ltr; }
+.switch { display: flex; gap: 10px; }
+.switch button {
+  font: inherit; font-size: 14px; letter-spacing: 0.14em; text-transform: uppercase; cursor: pointer;
+  padding: 0 20px; border: 1px solid var(--fg); border-radius: 999px; background: var(--bg); color: var(--fg);
+}
+.switch button[aria-pressed="true"] { background: var(--fg); color: var(--bg); }
+.chips { display: flex; gap: 10px; overflow-x: auto; padding: 2px 2px 8px; scroll-snap-type: x proximity; }
+.chip {
+  flex: 0 0 auto; scroll-snap-align: start; cursor: pointer;
+  font: inherit; font-size: 14px; direction: ltr;
+  display: inline-flex; gap: 8px; align-items: center;
+  padding: 2px 16px 2px 6px; border: 1px solid var(--fg); border-radius: 999px; background: var(--bg); color: var(--fg);
+}
+.chip .n {
+  display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%;
+  border: 1px solid var(--fg); font-size: 12px;
+}
+.chip:hover { background: #1a1a1a; }
+.chip[aria-selected="true"] { background: var(--fg); color: var(--bg); }
+.chip[aria-selected="true"] .n { border-color: var(--bg); }
+
+/* Main */
+main { max-width: 880px; margin: 0 auto; padding: 44px 24px 90px; }
+.card { border: 1px solid var(--fg); border-radius: 4px; background: var(--bg); overflow: hidden; }
+.card-head { padding: 30px; background: var(--fg); color: var(--bg); display: flex; flex-direction: column; gap: 12px; }
+.tag { align-self: flex-start; direction: ltr; font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; border: 1px solid var(--bg); padding: 0 14px; border-radius: 999px; }
+.card-head h2 { margin: 0; font-family: var(--display); font-weight: 400; font-size: clamp(28px, 6vw, 42px); line-height: 1.2; letter-spacing: 0.08em; direction: ltr; text-align: left; }
+.fields { display: grid; }
+.field { padding: 30px; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 14px; }
+.field:first-child { border-top: 0; }
+.field-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.field h3 { margin: 0; font-family: var(--display); font-weight: 400; font-size: 20px; letter-spacing: 0.16em; text-transform: uppercase; direction: ltr; }
+.copy {
+  font: inherit; font-size: 14px; cursor: pointer;
+  padding: 0 16px; border: 1px solid var(--fg); border-radius: 999px; background: var(--bg); color: var(--fg);
+}
+.copy:hover { background: var(--fg); color: var(--bg); }
+.text { white-space: pre-wrap; margin: 0; max-width: 68ch; }
+.reflink { word-break: break-all; direction: ltr; text-align: left; }
+.refframe { align-self: flex-end; max-width: 100%; border: 1px solid var(--fg); overflow: hidden; line-height: 0; }
+.refimg { display: block; width: auto; height: auto; max-width: 100%; max-height: 680px; }
+@media (max-width: 480px) { .refimg { max-height: 520px; } }
+.pager { display: flex; justify-content: space-between; gap: 12px; margin-top: 28px; }
+.pager button {
+  font: inherit; cursor: pointer; padding: 2px 22px;
+  border: 1px solid var(--fg); border-radius: 999px; background: var(--bg); color: var(--fg);
+}
+.pager button:hover { background: var(--fg); color: var(--bg); }
+.pager button[disabled] { opacity: 0.3; cursor: default; background: var(--bg); color: var(--fg); }
+
+footer { border-top: 1px solid var(--fg); padding: 24px; text-align: center; color: var(--muted); letter-spacing: 0.08em; }
+footer span { direction: ltr; display: inline-block; color: var(--fg); }
+[hidden] { display: none !important; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+@media (max-width: 480px) {
+  body { font-size: 16px; }
+  .top { padding: 40px 20px 28px; }
+  .card-head, .field { padding: 22px 20px; }
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-inner">
+    <div class="brand"><img src="logo.png" alt="BLANC"></div>
+    <span class="by">by Nada Ayman</span>
+    <h1>كونتنت <span class="en">BLANC CAFE</span></h1>
+  </div>
+</header>
+
+<div class="bar">
+  <div class="bar-inner">
+    <div class="switch" role="group" aria-label="القسم">
+      <button id="btnVideos" type="button" aria-pressed="true">Videos · 6</button>
+      <button id="btnPosts" type="button" aria-pressed="false">Posts · 10</button>
+    </div>
+    <div id="chips" class="chips" role="tablist" aria-label="Items"></div>
+  </div>
+</div>
+
+<main>
+  <section id="view" aria-live="polite"></section>
+</main>
+
+<footer>Content plan for <span>BLANC CAFE</span> · <span>by Nada Ayman</span></footer>
+
+<script>
+/* Field kinds: "link" = URL, "image" = image path, "text" = copy. Fields without a value are not shown. */
+var VIDEO_FIELDS = [
+  ["ref", "Reference", "link"],
+  ["concept", "Creative Concept", "text"],
+  ["script", "Script", "text"],
+  ["caption", "Caption", "text"],
+  ["notes", "Production Notes", "text"]
+];
+var POST_FIELDS = [
+  ["ref", "Reference", "image"],
+  ["link", "Carousel Link", "link"],
+  ["brief", "Design Brief", "text"],
+  ["copy", "Creative Copy", "text"],
+  ["caption", "Caption", "text"],
+  ["notes", "Production Notes", "text"]
+];
+
+var DATA = {
+  videos: [
+    { id: "v1", short: "The Robbery", title: "The Robbery", tag: "Reel 1", fields: VIDEO_FIELDS },
+    { id: "v2", short: "Iced Spanish Latte", title: "Iced Spanish Latte", tag: "Reel 2", fields: VIDEO_FIELDS },
+    { id: "v3", short: "Dancing Chef", title: "Dancing Chef", tag: "Reel 3", fields: VIDEO_FIELDS },
+    { id: "v4", short: "10 Seconds", title: "10 Seconds Challenge", tag: "Reel 4", fields: VIDEO_FIELDS },
+    { id: "v5", short: "Cashier Magic", title: "Cashier Magic Trick", tag: "Reel 5", fields: VIDEO_FIELDS },
+    { id: "v6", short: "Pepperoni POV", title: "Pepperoni POV", tag: "Reel 6", fields: VIDEO_FIELDS }
+  ],
+  posts: [
+    { id: "p1", short: "Carousel · Coffee", title: "Carousel · Coffee Moments", tag: "Post 1 · 4 images", fields: POST_FIELDS },
+    { id: "p2", short: "Peephole Pizza", title: "Peephole Pizza", tag: "Post 2", fields: POST_FIELDS },
+    { id: "p3", short: "Hot Chocolate", title: "Hot Chocolate", tag: "Post 3", fields: POST_FIELDS },
+    { id: "p4", short: "Traffic Light", title: "Pizza Traffic Light", tag: "Post 4", fields: POST_FIELDS },
+    { id: "p5", short: "Rock Paper Scissors", title: "Rock Paper Scissors", tag: "Post 5", fields: POST_FIELDS },
+    { id: "p6", short: "One More Slice", title: "One More Slice", tag: "Post 6", fields: POST_FIELDS },
+    { id: "p7", short: "Vibe & Games", title: "Vibe & Games", tag: "Post 7", fields: POST_FIELDS },
+    { id: "p8", short: "Take-away", title: "Take-away Lifestyle", tag: "Post 8", fields: POST_FIELDS },
+    { id: "p9", short: "Carousel · Statement", title: "Carousel · Official Statement", tag: "Post 9 · 6 images", fields: POST_FIELDS },
+    { id: "p10", short: "Happy", title: "What Makes You Happy", tag: "Post 10", fields: POST_FIELDS }
+  ]
+};
+
+var VALUES = {
+  v1: {
+    ref: `https://www.instagram.com/reel/De7ITIaONnC/?vrfl=b2g3Y3I1czB6anJr&wa_status_inline=true`,
+    script: `مشهد 1
+الحرامي يدخل بماسك ومسدس لعبة
+الحرامي: ده سطو ادوني الفلوس اللي عندكم
+
+مشهد 2
+الستاف مرتاح وبيبتسم
+الستاف: يا باشا احنا لسه الساعة 10 الصبح ما فتحناش الدرج أصلا
+الحرامي: طيب امال عندكم ايه
+
+مشهد 3
+الستاف: عندنا بيتزا بأطعمة مختلفة، بيتزا BLANC وسحلب وكرواسون ومولتن كيك وساقع وسخن كمان
+
+مشهد 4 (لقطات سريعة من غير كلام)
+الحرامي بياكل بيتزا
+بيشرب حاجة مع البيتزا
+بيكسر مولتن كيك
+ماسك سحلب وقاعد في الجنينة جنب النافورة
+بيقلع الماسك ومبسوط
+
+مشهد 5
+نص على الشاشة: كل الحالات هتخرج مبسوط
+آخر لقطة: لوجو BLANC وتحتها برج العرب الجديدة الداون تاون`,
+    caption: `لو هتسرق حاجة من BLANC خليها بيتزا ومعاها موهيتو وما تنساش تسأل على السحلوب
+برج العرب الجديدة الداون تاون
+ELEVATE YOUR DAY THE BLANC WAY`,
+    notes: `في مشهد المنيو الستاف ما يقولش بيتزا بأطعمة مختلفة ولا بيتزا بأنواعها، لازم يقول اسم بيتزا واحدة بعينها وهي اللي تنزل في المونتاج.
+نفس الكلام مع الموهيتو: يتقال نوع واحد بعينه وهو اللي ينزل في المونتاج.
+والمولتن كيك كمان يتقال نوع واحد بعينه وهو اللي ينزل في المونتاج.
+اللي بيتقال في الحوار هو نفسه اللي بيظهر في الفيديو بالظبط.`
+  },
+  v2: {
+    ref: `https://www.instagram.com/reel/DePVllRg6Dt/?obrf=YjI1YmN5YmJjNnY1`,
+    script: `مشهد 1
+بنت وشاب قاعدين في الكافيه وبيتخانقوا
+البنت: انت دايما كده
+
+مشهد 2
+البنت تمسك كوباية الايس سبانيش لاتيه وتكبها عليه
+البنت: انا زهقت منك
+وتمشي
+
+مشهد 3
+الشاب قاعد مبلول ومصدوم
+ينده الويتر
+الشاب: يا ريس
+الويتر: ايوه يا فندم
+الشاب: هي كانت طالبة ايه
+الويتر: كانت طالبة ايس سبانيش لاتيه
+الشاب: خلاص ممكن تعمل لي واحد
+
+مشهد 4
+الويتر يحط الايس سبانيش لاتيه على الترابيزة
+الشاب يشرب ومبسوط
+نص على الشاشة: ايس سبانيش لاتيه من BLANC يستاهل`,
+    caption: `المهم إنكم اتخانقتوا
+والأهم إنه ما يضيعش الايس سبانيش لاتيه
+برج العرب الجديدة الداون تاون`,
+    notes: `المشروب مش شرط يكون ايس سبانيش لاتيه، ممكن نختار أي مشروب تاني عايزين نعرضه.
+اسم المشروب اللي هيتقال في الحوار هو نفسه اللي ييجي في اللقطة الأخيرة.
+التصوير مرة واحدة بس لأن المشروب هيتكب بجد ومش هينفع يتعاد.
+يتجهز كل حاجة قبل ما نبدأ التصوير زي الكاميرات والزوايا وهدوم احتياطي للممثل.
+الكوباية اللي بتتكب مش مليانة لآخرها.`
+  },
+  v3: {
+    ref: `https://www.instagram.com/reel/Dew5K5-tvV2/?dmpr=MWFyZ2MwYTMweGRiNQ==`,
+    script: `كاميرا ثابتة على ترابيزة المطبخ، عجينة البيتزا ومكوناتها متحطة عليها (صوص، جبنة، خضار، ريحان).
+الشيف في النص بيعجن العجينة، ووراه اتنين واقفين على الجنبين.
+
+الموسيقى
+تكنو بإيقاع واضح من أول ثانية
+
+الحركة
+الشيف بيعجن العجينة على الإيقاع
+الاتنين اللي وراه بيرقصوا، وكل شوية يمسكوا دقيق ويحدفوه في الهوا على ضربات البيت
+الشيف بيرقص معاهم وهو لسه بيعجن، والدقيق بيتطاير حواليهم
+كل ما البيت يعلى الرقص والدقيق يزيدوا
+الشيف يفرد العجينة ويحط عليها الصوص والجبنة والمكونات وهو بيرقص
+ينهي البيتزا مع آخر ضربة في البيت ويرفع إيده
+ده المعنى الحقيقي إننا بنعملها بكل حب ❤`,
+    caption: `دلوقتي تقدروا تطلبوها تيك أواي أو تاكلوها إندور، أو كمان تكلمونا على الرقم ده وتطلبوها دليفري
+01039449000
+BLANC برج العرب الجديدة الداون تاون`,
+    notes: `الكاميرا ثابتة والتصوير مرة واحدة متصلة، عشان الدقيق والرقص يبان طبيعي.
+الدقيق بيتطاير كتير فجهزوا نضافة بعد التصوير، وخلوا الإضاءة كويسة عشان الدقيق يبان في الهوا.
+الأرضية متكونش بتتزحلق، لأن الدقيق على الأرض هيبقى خطر مع الرقص.
+يلبسوا ألوان غامقة عشان الدقيق يبان عليها.
+الأغنية تكنو من مكتبة إنستجرام عشان الحقوق.
+يتحدد اسم البيتزا اللي هتتعمل عشان تبقى هي اللي في الآخر.`
+  },
+  v4: {
+    ref: `https://www.instagram.com/reel/DdhDYRklD3o/?knvt=NDRybG1wMGQ3ZXZ3`,
+    concept: `في BLANC حتى الأوردر ممكن يبقى لعبة وفرصة تاخده ببلاش، 10 ثواني.`,
+    script: `مشهد 1 · أول محاولة
+العداد شغال ويجري
+زبون يقرب من العداد ويدوس على الزرار
+العداد يقف على 10 بالظبط
+لقطة قريبة وبطيئة على الرقم
+الزبون مبسوط جدا وفرحته طبيعية
+الستاف يجهز له الأوردر
+
+مشهد 2 · باقي المحاولات
+ناس كتير بتجرب واحد ورا التاني
+بعضهم يقف قريب من 10 وبعضهم بعيد
+اللقطات طبيعية من غير تمثيل
+أي رد فعل بيطلع هو الحقيقي
+
+مشهد 3 · الخاتمة
+لقطة لزبون ماسك الأوردر بتاعه
+نص على الشاشة: وقف العداد على 10 واوردرك فور فري
+آخر لقطة: لوجو BLANC وتحتها برج العرب الجديدة الداون تاون`,
+    caption: `وقف العداد على 10 ثواني بالظبط واوردرك فور فري
+جربها دلوقتي في BLANC
+01039449000
+برج العرب الجديدة الداون تاون`,
+    notes: `• الأفضل تصوري كذا محاولة، منهم محاولة ناجحة وكام فاشلة، وتجمعيهم في المونتاج.
+• العداد يتعمل بحيث يظهر الرقم بوضوح، ولقطة الوقوف تكون قريبة وبطيئة.
+• لازم يتحدد شروط العرض قبل النشر: مرة لكل شخص، أوردر واحد، مدة العرض، وأي أصناف داخلة.`
+  },
+  v5: {
+    ref: `https://www.instagram.com/reel/DfPfDgpICA7/?evlk=MWN5b2IwZDlwYXFwaQ==`,
+    script: `مشهد 1 · الحساب
+الزبون يقرب من الكاشير
+الزبون: حسابي كام
+الكاشير: حسابك 200 جنيه
+
+مشهد 2 · التحدي
+الزبون يطلع 200 جنيه ويحطهم على الكاونتر ويحط الموبايل فوقهم
+الزبون: انا هحط 200 جنيه تحت الموبايل
+الزبون: لو عرفت تاخدهم من غير ما تشيل الموبايل يبقوا ليك خالص وانا مش عايز الأوردر
+الزبون: ولو ما عرفتش تبقى هاخد الـ 200 والأوردر
+الكاشير يبتسم بثقة
+
+مشهد 3 · السحر
+الكاشير يعمل حركة بإيده فوق الموبايل
+الكاشير: ابرا كدابرا
+لقطة قريبة على الموبايل والفلوس تحته
+
+مشهد 4 · المفاجأة
+الكاشير يطلع 200 جنيه من جنبه
+الزبون يتخض
+الزبون: ايه ده يا ابن اللذينة
+الزبون يشيل الموبايل ويلاقي الفلوس موجوده
+
+مشهد 5 · الخاتمة
+الكاشير ياخد الفلوس ويقول للزبون روح
+آخر لقطة: لوجو BLANC وتحتها برج العرب الجديدة الداون تاون`,
+    caption: `ما تحاولش تشغل دماغك علينا
+احنا شغلنا دماغنا كفاية عشان نطلع بحاجات كتير تعجبك
+برج العرب الجديدة الداون تاون
+ELEVATE YOUR DAY THE BLANC WAY`
+  },
+  v6: {
+    ref: `https://www.instagram.com/reel/DLfYgOrzcDj/?fqnt=angxN2ZlanpzZnp3`,
+    script: `نص على الشاشة (فوق، طول الفيديو): 🍕 تجربة بيتزا ببروني من BLANC
+
+مشهد 1
+لقطة قريبة من فوق على البيتزا كاملة على الترابيزة والبخار طالع منها
+المصور ماسك الموبايل كأنه بيصور لنفسه
+
+مشهد 2
+إيد بتمسك السكينة وتقطع أول شريحة
+لقطة قريبة على الحافة المقرمشة والجبنة
+
+مشهد 3
+سحب الشريحة والجبنة بتتمط
+لقطة بطيئة
+
+مشهد 4
+غمس الشريحة في الصوص
+لقطة قريبة على الصوص
+
+مشهد 5
+أول قضمة قدام الكاميرا
+المصور يبان عليه الاستمتاع
+
+مشهد 6
+لقطة أخيرة على باقي البيتزا
+لوجو BLANC وتحتها برج العرب الجديدة الداون تاون`,
+    caption: `بيتزا بيبروني من BLANC 🍕
+مش محتاجة كلام كتير جربها
+برج العرب الجديدة الداون تاون`,
+    notes: `التصوير من الموبايل ماسكه بإيد واحدة والتانية بتشتغل، عشان الإحساس يبقى POV.
+الأفضل تصوري البيتزا طالعة من الفرن على طول لأن البخار والجبنة المتمطة هي اللي بتبيع.
+الإضاءة طبيعية أو دافية من جنب، وبلاش فلاش.
+قربي جدًا من الأكل وخلي الخلفية بسيطة.
+الصوت الأصلي مهم: صوت قطع الحافة والكرانش، وممكن تحطي موسيقى هادية تحته من مكتبة إنستجرام.
+مدة الفيديو من 10 إلى 15 ثانية.`
+  },
+
+  p1: {
+    ref: "refs/p1.jpg",
+    link: `https://www.instagram.com/p/DFZEP8EKWOX/?img_index=4&bqrl=MXVKCHZRDMJLNJH2AG==`,
+    brief: `دافي وهادي، إضاءة طبيعية، وإيد في كل صورة تربطهم.
+
+الصورة 1 · القهوة
+إيد ماسكة كوباية القهوة ومرفوعة قدام السما أو الجنينة، والشمس من ورا. لقطة من تحت لفوق زي الريفرنس، واللوجو يبان على الكوباية لو متاح.
+
+الصورة 2 · الصب
+لقطة قريبة وهو بيصب من حاجة لحاجة (سحلب أو عصير أو أي مشروب). المشروب لازم يكون في وسط الحركة، والخلفية بسيطة.
+
+الصورة 3 · الكرواسون
+إيد ماسكة كرواسون وبتفضي فيه الصوص. اللقطة قريبة والصوص نازل وماشي.
+
+الصورة 4 · البيتزا أو الحلو
+يا إما صوص بيتحط على البيتزا، يا إما مولتن كيك بتتقسم نصين والشوكولاتة بتسيح.`,
+    copy: `صورة 1: قهوتك هنا
+صورة 2: على مهلك
+صورة 3: حاجه مقرمشة
+صورة 4: خليها حلوة`,
+    caption: `كل اللي محتاجه ليوم حلو هتلاقيه عندنا في BLANC
+برج العرب الجديدة الداون تاون
+ELEVATE YOUR DAY THE BLANC WAY`,
+    notes: `• كل الصور عمودية 4:5 وبنفس الإضاءة الدافية عشان تبان كأنها سلسلة واحدة.
+• نفس الحركة في كل صورة (إيد بتعمل حاجة)، عشان يبقى فيه خيط بينهم.
+• الصورة الأولى هي اللي بتشد الناس، فتأكدي إنها الأقوى.
+• وزعي الألوان: مشروب، صب، كرواسون، بيتزا أو حلو، فكل صورة تبان مختلفة.
+• لو الصورة بتتحرك (فيديو قصير)، خليها من 1 إلى 3 ثواني لكل صورة.`
+  },
+  p2: {
+    ref: "refs/p2.jpg",
+    brief: `منظر العين السحرية (PEEPHOLE / FISHEYE) والبيتزا على الباب. الفكرة الأساسية إن مندوب BLANC واقف بره بيتزا سخنة وبتتفتح، والمشاهد شايف ده من جوه.
+• لوجو BLANC الدايرة في ركن الصورة
+• في الآخر: الرقم وتطبيقات التوصيل`,
+    copy: `مين على الباب؟ بيتزا 🍕 BLANC`,
+    caption: `مين على الباب؟ بيتزا BLANC سخنة وجاية لحد عندك 🍕
+شوفها قبل ما تجربها
+اطلبي دلوقتي على 01039449000
+أو من خلال تطبيقات التوصيل المتاحة
+برج العرب الجديدة الداون تاون`
+  },
+  p3: {
+    ref: "refs/p3.jpg",
+    brief: `نفس زاوية الكيس الورق من جوه واليد ماسكة المشروب مرفوع للسما، بس المشروب سخن والإحساس دافي وكوزي.`,
+    copy: `• العنوان: استراحة دافية
+• اسم المشروب: هوت شوكليت (أو سحلب)
+• لوجو BLANC صغير في ركن الصورة
+
+بدائل للعنوان:
+الشتا ليه طعم
+دفّي يومك`,
+    caption: `هوت شوكليت مارشميلو من BLANC ☕
+إحساس الشتا غير
+برج العرب الجديدة الداون تاون`
+  },
+  p4: {
+    ref: "refs/p4.jpg",
+    brief: `إشارة مرور فيها 3 بيتزا مكان الأنوار: حمرا، صفرا، خضرا، بالألوان اللي تفتكرها الناس. الفكرة بتلعب على إن مهما كان لون الإشارة، هتقف تاخد بيتزا.
+
+الفورمات: صورة 4:5 (1080×1350)`,
+    copy: `• فوق (أحمر): بيتزا بيبروني
+• نص (أصفر): بيتزا خضار أو جبنة
+• تحت (أخضر): بيتزا نابوليتان مارجريتا وريحان
+• كل بيتزا مصورة من فوق ودايرية ومركبة جوه دايرة الإشارة وجنبها الاسم`,
+    caption: `عشان ما تحتارش كتير 🍕
+بنقولك البيتزا الأكتر طلبًا عندنا في BLANC
+تقدر دلوقتي تطلبها تيك أواي أو تاكلها إندور أو تطلبها دليفري
+📞 01039449000 أو من خلال تطبيقات التوصيل المتاحة
+📍 برج العرب الجديدة الداون تاون`
+  },
+  p5: {
+    ref: "refs/p5.jpg",
+    brief: `الفكرة: لعبة حجر ورقة مقص بين إيدين، وتحت كل إيد حاجة بتمثل قرار. الإيد الكسبانة هي اللي جنبها حاجة من BLANC. المشاهد بيفهم الفكرة من غير شرح، والكوبي بيكمل الجملة.
+
+الفورمات: صورة 4:5 (1080×1350)`,
+    copy: `شمال (مع المحفظة): SAVE MONEY
+يمين: [من اختيار يوسف]
+
+يعني الجملة اليمين بيحددها يوسف حسب الصنف اللي هيتصور في الصورة، وتتكتب بنفس الأسلوب: BUY ANOTHER + الصنف، أو بالعربي "اشتري" + الصنف.
+
+أمثلة ليوسف يختار منها:
+• BUY ANOTHER COFFEE
+• BUY ANOTHER HOT CHOCOLATE
+• BUY ANOTHER PIZZA`,
+    caption: `حجر ورقة مقص
+والكسبان دايما BLANC 🍕
+📞 للطلب 01039449000 أو من خلال تطبيقات التوصيل المتاحة
+📍 برج العرب الجديدة الداون تاون`
+  },
+  p6: {
+    ref: "refs/p6.jpg",
+    brief: `اكتبيه بنفس الطريقة (3 سطور متدرجة زي التصميم):
+• ONE
+• MORE
+• SLICE
+نفس الترتيب والمسافات والخط الرفيع، وبس بتبدلي الكلمات.
+السطر الصغير تحته (PIZZA · PASTA · SALAD · CAFE) يتبدل فعلًا بالأصناف اللي عند BLANC.`,
+    copy: `• على الصورة: ONE MORE SLICE
+• اللوجو: BLANC`,
+    caption: `ONE MORE SLICE 🍕
+بيتزا من BLANC بتخليك تطلب كمان
+📞 للطلب 01039449000 أو من خلال تطبيقات التوصيل المتاحة
+📍 برج العرب الجديدة الداون تاون
+ELEVATE YOUR DAY THE BLANC WAY`
+  },
+  p7: {
+    ref: "refs/p7.jpg",
+    brief: `BLANC مش مجرد مكان تاكل فيه، ده مكان تروحله عشان تقضي وقت حلو.
+
+الصورة تعكس ترابيزة مليانة أكل ومشروبات، مع أشخاص بيتصوروا، بيتكلموا وبيشاركوا في القعدة. ممكن يظهر جزء من الألعاب أو نشاط ترفيهي على الترابيزة، مثل الكروت أو BOARD GAMES، عشان نوصل إن المكان مناسب للمّة والـ ENTERTAINMENT.`,
+    copy: `كل واحد له طلبه... وكلنا لينا نفس الـ VIBE.`,
+    caption: `مش لازم تتفقوا على نفس الأكل
+المهم تتفقوا على المكان
+
+في BLANC كل واحد يطلب اللي بيحبه ويختار مشروبه المفضل ويستمتع بالـ VIBE بطريقته
+
+PIZZA DRINKS GAMES وقعدة حلوة مع أصحابك
+كل حاجة تخلي الوقت أحلى
+
+للحجز والاستفسار
+01039449000
+
+العنوان
+برج العرب الجديدة ال DOWNTOWN`
+  },
+  p8: {
+    ref: "refs/p8.jpg",
+    brief: `الفكرة: لقطة لايف ستايل لشخص ماشي وإيده شايلة كل حاجة من BLANC: مشروب، كرواسون، وكيس أو علبة. مفيش وش ولا تمثيل، الصورة بتبيع إحساس "خدت أوردري ومشيت".
+
+الفورمات: صورة 4:5 (1080×1350)`,
+    copy: `الصورة نفسها هي الرسالة، فالأفضل من غير نص على الصورة، غير لوجو BLANC على الكوباية والكيس.`,
+    caption: `كل حاجة مهمة في إيدي
+مشروبي وكرواسوني ومفاتيحي
+وتقدر تاخد مشروبك وكرواسونك من BLANC
+برج العرب الجديدة الداون تاون`
+  },
+  p9: {
+    ref: "refs/p9.jpg",
+    link: `https://www.instagram.com/p/DB_AQRYJ0XY/?gwpx=NJHWMMHLA2Z3ZNCW`,
+    brief: `الجملة بتتقسم على الصور الستة، كل صورة فيها كلمة أو كلمتين على لقطة أكل قريبة. المشاهد يسحب الصور وهو بيقرأ الجملة، وفي آخر صورة الخاتمة بتقلب على ضحكة.
+
+صورة 1: نعتذر
+لقطة قريبة على قطعة بيتزا بتتسحب والجبنة بتتمط والبخار طالع
+
+صورة 2: لو صحّينا
+إيد بتقطّع البيتزا بالقطاعة، البيتزا كاملة في العلبة
+
+صورة 3: الشهية دي
+لقطة من فوق على بيتزا بتفاصيلها (أو بيتزا حلو لو عندكم)
+
+صورة 4: في نص
+لقطة قريبة جدًا من فوق على وش البيتزا، وإيد بتحط عليها حاجة (جبنة أو توابل)
+
+صورة 5: يومك
+لقطة قريبة على حلو (مولتن كيك والشوكولاتة بتسيح)
+
+صورة 6: بس إحنا كده... مش بنتقاوم
+اتنين قاعدين وواحد بيأكل التاني قطعة بيتزا وبيضحكوا، والمشروبات على الترابيزة، ولوجو BLANC صغير`,
+    copy: `القراءة المتصلة:
+نعتذر، لو صحّينا، الشهية دي، في نص، يومك، بس إحنا كده... مش بنتقاوم`,
+    caption: `🚨 BLANC – بيان رسمي 🚨
+لو فتحت الكاروسيل ده وفجأة بدأت تفكر في بيتزا إحنا فاهمينك
+
+الحقيقة إن الجبنة وهي بتتمط والعجينة الدهبية في نص يومك تحدي لأي حد، ولو الجوع خبط عليك بنحذرك إن الصور اللي جاية كمان أصعب
+
+دلوقتي عايزين نعرف أنهي صورة فيهم خلتك تنسى اللي في إيدك
+
+اكتب في الكومنتات صنفك المفضل وتاج الشخص اللي هيقسم معاك بيتزا أو هيحاول، لأن إنك تاكلها لوحدك برضو مفهوم 😅
+
+في الآخر في إغراءات بتستاهل 🍕
+📞 للطلب 01039449000 أو من خلال تطبيقات التوصيل المتاحة
+📍 برج العرب الجديدة الداون تاون`,
+    notes: `كل صورة بنفس الإضاءة والزاوية القريبة عشان الكاروسيل يبان سلسلة واحدة.
+• الصورة الأولى هي اللي بتشد الناس، فتكون الجبنة المتمطة والبخار.
+• الصورة 6 فيها ناس، فخدي موافقتهم قبل النشر.
+• لو هتنزلي البوست يوم معين، ممكن نغير كلمة "يومك" لاسم اليوم (خميسك مثلا).
+• لو الصنف في صورة 3 أو 5 مش موجود فعلًا في منيو BLANC، اختاري الأقرب اللي بيتباع.`
+  },
+  p10: {
+    ref: "refs/p10.jpg",
+    brief: `إيه اللي بيخليك مبسوط؟
+
+الصورة تكون هي الإجابة البصرية من غير ما نكتب عليها أنا أو أي جملة إضافية. المشاهد يفهم إن البيتزا والـ GOOD VIBES ممكن يكونوا من الحاجات اللي بتخليه مبسوط.
+
+WHAT MAKES YOU HAPPY`,
+    copy: `WHAT MAKES YOU HAPPY?
+صورة البيتزا
+BLANC
+رقم الموبايل`,
+    caption: `WHAT MAKES YOU HAPPY?
+
+بالنسبة لنا هي أول BITE من بيتزا سخنة
+مشروبك المفضل
+وقعدة حلوة فيها GAMES و GOOD VIBES
+
+إيه أكتر حاجة بتخلي يومك أحلى؟`
+  }
+};
+
+var chipsEl = document.getElementById("chips");
+var viewEl = document.getElementById("view");
+var btnV = document.getElementById("btnVideos"), btnP = document.getElementById("btnPosts");
+var section = "videos";
+var current = 0;
+
+function el(tag, cls, text) {
+  var e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text !== undefined) e.textContent = text;
+  return e;
+}
+
+function buildChips() {
+  chipsEl.textContent = "";
+  DATA[section].forEach(function (it, i) {
+    var b = el("button", "chip");
+    b.type = "button";
+    b.id = "chip-" + it.id;
+    b.setAttribute("role", "tab");
+    b.appendChild(el("span", "n", String(i + 1)));
+    b.appendChild(el("span", "", it.short));
+    b.addEventListener("click", function () { select(section, i, true); });
+    chipsEl.appendChild(b);
+  });
+}
+
+function safeUrl(u) { return /^([A-Za-z0-9_\-\/\.]+\.(png|jpe?g|webp|gif)|data:image\/)/i.test(u); }
+
+function field(def, value) {
+  var label = def[1], kind = def[2];
+  var f = el("div", "field");
+  var top = el("div", "field-top");
+  top.appendChild(el("h3", "", label));
+  if (kind === "text") {
+    var c = el("button", "copy", "نسخ");
+    c.type = "button";
+    c.addEventListener("click", function () {
+      try {
+        navigator.clipboard.writeText(value).then(function () { c.textContent = "اتنسخ ✓"; setTimeout(function () { c.textContent = "نسخ"; }, 1500); }, function () { c.textContent = "حدد وانسخ يدوي"; });
+      } catch (e) { c.textContent = "حدد وانسخ يدوي"; }
+    });
+    top.appendChild(c);
+  }
+  f.appendChild(top);
+  if (kind === "link") {
+    if (/^https?:\/\//i.test(value)) {
+      var a = el("a", "reflink", value);
+      a.href = value; a.target = "_blank"; a.rel = "noopener noreferrer";
+      f.appendChild(a);
+    } else {
+      f.appendChild(el("span", "reflink", value));
+    }
+  } else if (kind === "image") {
+    if (safeUrl(value)) {
+      var frame = el("div", "refframe");
+      var im = el("img", "refimg");
+      im.src = value; im.alt = "Reference";
+      frame.appendChild(im);
+      f.appendChild(frame);
+    } else {
+      f.appendChild(el("p", "text", value));
+    }
+  } else {
+    f.appendChild(el("p", "text", value));
+  }
+  return f;
+}
+
+function render() {
+  var list = DATA[section], it = list[current], vals = VALUES[it.id] || {};
+  viewEl.textContent = "";
+  var card = el("article", "card");
+  var head = el("div", "card-head");
+  head.appendChild(el("span", "tag", it.tag));
+  head.appendChild(el("h2", "", it.title));
+  card.appendChild(head);
+  var fs = el("div", "fields");
+  it.fields.forEach(function (def) {
+    var v = vals[def[0]];
+    if (v) fs.appendChild(field(def, v));
+  });
+  card.appendChild(fs);
+  viewEl.appendChild(card);
+
+  var pager = el("div", "pager");
+  var next = el("button", "", "التالي ←");
+  var prev = el("button", "", "→ السابق");
+  next.type = "button"; prev.type = "button";
+  prev.disabled = current === 0;
+  next.disabled = current === list.length - 1;
+  prev.addEventListener("click", function () { select(section, current - 1, true); });
+  next.addEventListener("click", function () { select(section, current + 1, true); });
+  pager.appendChild(prev);
+  pager.appendChild(next);
+  viewEl.appendChild(pager);
+}
+
+function select(sec, i, scrollUp) {
+  if (sec !== section) { section = sec; buildChips(); }
+  var list = DATA[section];
+  current = Math.max(0, Math.min(list.length - 1, i));
+  btnV.setAttribute("aria-pressed", section === "videos" ? "true" : "false");
+  btnP.setAttribute("aria-pressed", section === "posts" ? "true" : "false");
+  list.forEach(function (it, k) {
+    var b = document.getElementById("chip-" + it.id);
+    b.setAttribute("aria-selected", k === current ? "true" : "false");
+    if (k === current) { try { b.scrollIntoView({ inline: "center", block: "nearest" }); } catch (e) {} }
+  });
+  render();
+  try { history.replaceState(null, "", "#" + list[current].id); } catch (e) {}
+  if (scrollUp) { try { window.scrollTo({ top: 0 }); } catch (e) {} }
+}
+
+function fromHash() {
+  var h = (location.hash || "").replace("#", "");
+  var secs = ["videos", "posts"];
+  for (var s = 0; s < secs.length; s++) {
+    for (var i = 0; i < DATA[secs[s]].length; i++) if (DATA[secs[s]][i].id === h) return [secs[s], i];
+  }
+  return ["videos", 0];
+}
+
+btnV.addEventListener("click", function () { select("videos", 0, false); });
+btnP.addEventListener("click", function () { select("posts", 0, false); });
+window.addEventListener("hashchange", function () { var p = fromHash(); select(p[0], p[1], false); });
+
+buildChips();
+var start = fromHash();
+if (start[0] !== section) { section = start[0]; buildChips(); }
+select(start[0], start[1], false);
+</script>
+</body>
+</html>
